@@ -1,11 +1,11 @@
 # System Locker Simple — Python
 
-Official Python client for the **System Locker Simple** protocol
+Official Python client for the **[System Locker Simple](https://systemlocker.net/documentation/simple-auth)** protocol
 (`POST /auth`): one request, one answer. No sessions, no heartbeats, no
 signatures — the right fit when the machine running the check is one you
 control. For software distributed to untrusted machines,
-use a **Bedrock** client instead: it verifies an Ed25519 signature on every
-response.
+use a **[Bedrock](https://systemlocker.net/documentation/bedrock)** client instead: it verifies an Ed25519 signature on every
+response. Not sure which protocol fits? See [License Desktop Software](https://systemlocker.net/solutions/license-desktop-software).
 
 ## Install
 
@@ -63,7 +63,7 @@ count = client.management().redeemed_user_count()
 keys = client.management().generate_keys(EXPIRY_ONE_MONTH, 10, "june-batch")
 ```
 
-Management uses the Management API v2 (`/api/v2`). Set `api_key` to a
+Management uses the [Management API v2](https://systemlocker.net/documentation/management-api) (`/api/v2`). Set `api_key` to a
 scoped `slm_…` bearer credential created for this system, and keep it on
 servers you control. Authentication does not use it.
 
@@ -176,6 +176,14 @@ Simple protocol guarantees: responses are still unsigned, so only use this
 client on machines you control.
 
 An explicit `hwid` value (including `"1"`) always wins over both modes.
+
+## Documentation
+
+- [Simple API Reference](https://systemlocker.net/documentation/simple-auth): stateless `POST /auth` checks, responses, and self-service HWID resets
+- [License Desktop Software](https://systemlocker.net/solutions/license-desktop-software): choosing between Simple, Bedrock, and Nightflyer
+- [Management API Reference](https://systemlocker.net/documentation/management-api): scoped v2 credentials, key generation, and administration
+- [Server-side Variables Reference](https://systemlocker.net/documentation/variables): retrieving protected values for licensed users
+- [SL-HWID Integration Guide](https://systemlocker.net/documentation/sl-hwid): fault-tolerant hardware binding shared across System Locker clients
 
 ## Security
 

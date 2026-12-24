@@ -11,6 +11,8 @@ requires-python = ">=3.10"
 dependencies = []
 
 [project.urls]
+Homepage = "https://systemlocker.net/solutions/license-desktop-software"
+Documentation = "https://systemlocker.net/documentation/simple-auth"
 Repository = "https://github.com/systemlocker/System-Locker-Simple-Python"
 
 [tool.setuptools.packages.find]
